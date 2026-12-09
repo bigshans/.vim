@@ -12,10 +12,12 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          # vim-vint 已停止维护，3.13+ 上问题较多，固定在 3.12
+          python-version: '3.12'
 
       - name: Install vint
-        run: pip install vim-vint
+        # vint 仍 import pkg_resources，setuptools >= 81 已移除它
+        run: pip install "setuptools<81" vim-vint
 
       - name: Lint config
         run: |
