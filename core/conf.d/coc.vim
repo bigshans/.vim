@@ -135,8 +135,9 @@ nmap <silent> gd <Plug>(coc-definition)
 nmap <silent> gy <Plug>(coc-type-definition)
 nmap <silent> gi <Plug>(coc-implementation)
 nmap <silent> gr <Plug>(coc-references)
-nmap T <Plug>(coc-translator-p)
-vmap T <Plug>(coc-translator-pv)
+" 翻译改走 bundle/vim-translate（coc-translator 的映射挪过来了）
+nmap <silent> T <Plug>(translate-sentence)
+vmap <silent> T <Plug>(translate-selection)
 nnoremap <silent><nowait> K :call ShowDocumentation()<CR>
 nmap <silent> [g <Plug>(coc-diagnostic-prev)
 nmap <silent> ]g <Plug>(coc-diagnostic-next)

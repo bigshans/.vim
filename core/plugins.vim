@@ -99,6 +99,11 @@ call packs#def("tpope/vim-fugitive", "git")
 " Stuff
 " ===============
 
+" ===============
+" Translate
+" ===============
+call packs#def('bigshans/vim-translate', 'translate')
+
 call packs#def("fresh2dev/zellij.vim")
 
 if has('win32') || has("win64")
