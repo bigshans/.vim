@@ -6,6 +6,16 @@ call packs#begin($HOME_VIM . '/bundle')
 call packs#def('neoclide/coc.nvim', { 'do': 'yarn install --frozen-lockfile' }, 'coc')
 
 " ===============
+" Emmet 展开
+" ===============
+" coc-emmet 只提供补全建议（没有展开命令），真正的「打缩写→展开」靠 mattn/emmet-vim。
+" 这三个变量必须在插件加载前设定：emmet-vim 在 plugin/emmet.vim 里就把映射装好了。
+let g:user_emmet_mode = 'niv'          " 插入/普通/可视模式
+let g:user_emmet_install_global = 0    " 不做全局安装，按 filetype 走 :EmmetInstall（见 conf.d/emmet.vim）
+let g:user_emmet_leader_key = '<C-y>'  " 展开键：<C-y>,  （另有 <C-y>; 展开自光标位到词尾）
+call packs#def('mattn/emmet-vim', 'emmet')
+
+" ===============
 " Search Tools
 " ===============
 call packs#def('Yggdroot/LeaderF', { 'do': ':LeaderfInstallCExtension' }, 'leaderf')
